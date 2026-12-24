@@ -1,6 +1,7 @@
 # As sugestões do card. Cada bloco: [assunto; o que o Guará precisa saber fazer; momentos; peso].
 # Momentos separados por espaço valem juntos; a|b vale um dos dois; !a vale quando não é.
 # {luz}, {tv}, {problema} e outros viram nomes de verdade da casa; a frase só aparece se houver um nome que sirva.
+# O artigo entra sozinho: "Apague {luz}" vira "Apague a luz da sala", e "de {tv}" vira "da TV".
 # on:sala, off:varanda: há luz acesa ou apagada com esse nome ou nesse cômodo.
 # Antes de incluir uma frase: ela faz sentido se já estiver feito? Vale para qualquer cidade? O Guará tem como saber?
 

@@ -1,6 +1,6 @@
 // Confere se o card acha sozinho as entidades e o assistente: node cartao/confere_config.mjs
 import assert from "node:assert/strict";
-import { assistente, configura } from "./guara-card.js";
+import { assistente, comArtigo, configura } from "./guara-card.js";
 
 // Em um Home Assistant em outro idioma, os nomes das entidades mudam; a chave de tradução não.
 const h = {
@@ -26,4 +26,7 @@ const lista = [{ id: "1", conversation_engine: "conversation.home_assistant" }, 
 assert.equal(assistente(lista, c), "2");
 assert.equal(assistente(lista.slice(0, 1), c), undefined);
 assert.equal(assistente(lista, { ...c, pipeline_id: "9" }), "9");
+
+for (const [nome, certo] of [["Luz da sala", "a luz da sala"], ["Abajur", "o abajur"], ["TV Quarto", "a TV Quarto"], ["LED da mesa", "o LED da mesa"], ["Luzes do jardim", "as luzes do jardim"], ["Varanda", "Varanda"], ["constructor", "constructor"]])
+  assert.equal(comArtigo(nome), certo);
 console.log("configuração do card: certo");

@@ -155,7 +155,13 @@ const serve = (b, f, sabe, lado) => {
   if (!b.s.every((x) => sabe.sabe.includes(x)) || (lado && dono && dono !== lado)) return false;
   return b.q.every((q) => q.split("|").some((x) => (x[0] === "!" ? !f.has(x.slice(1)) : f.has(x))));
 };
-const escreve = (molde, v) => { const n = molde.match(/\{(\w+)\}/)?.[1]; return n ? (v[n] ?? []).filter(Boolean).map((x) => molde.replace(`{${n}}`, x)) : [molde]; };
+/* "Luz da sala" vira "a luz da sala". Um nome que começa por outra palavra fica como está: não dá para adivinhar se é "o" ou "a". */
+const ARTIGOS = new Map(Object.entries({
+  a: "luz lâmpada lampada luminária luminaria lanterna arandela fita tv televisão televisao", as: "luzes lâmpadas lampadas luminárias luminarias arandelas fitas tvs",
+  o: "abajur lustre pendente plafon spot refletor projetor led", os: "abajures lustres pendentes plafons spots refletores leds",
+}).flatMap(([artigo, nomes]) => nomes.split(" ").map((x) => [x, artigo])));
+export const comArtigo = (n) => { const p = n.split(" ")[0], artigo = ARTIGOS.get(p.toLowerCase()); return artigo ? `${artigo} ${p === p.toUpperCase() ? n : n[0].toLowerCase() + n.slice(1)}` : n; };
+const escreve = (molde, v) => { const n = molde.match(/\{(\w+)\}/)?.[1]; return n ? (v[n] ?? []).filter(Boolean).map((x) => molde.replace(`{${n}}`, () => comArtigo(x)).replace(/\bde (?=[ao]s? )/, "d")) : [molde]; };
 /* Uma sugestão já na tela ainda faz sentido? A luz pode ter sido apagada nesse meio-tempo. */
 export function vale(x, blocos, [f, v], sabe, lado = "") { return blocos.some((b) => b.f.includes(x.molde) && serve(b, f, sabe, lado) && escreve(x.molde, v).includes(x.texto)); }
 /* As frases que cabem agora, da mais relevante para a menos: quanto mais específico o momento, mais pontos.

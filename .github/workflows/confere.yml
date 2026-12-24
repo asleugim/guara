@@ -1,0 +1,53 @@
+name: Conferências
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Uma versão nova do Home Assistant pode quebrar a integração sem que nada mude aqui.
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: bash testar.sh
+
+  card:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: O card gerado está em dia com as fontes
+        run: python3 cartao/gera.py && git diff --exit-code
+      - run: python3 cartao/confere.py
+      - run: node cartao/confere_config.mjs
+      - run: node cartao/confere_frases.mjs
+
+  home-assistant:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: home-assistant/actions/hassfest@master
+
+  hacs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: hacs/action@main
+        with:
+          category: integration

@@ -58,6 +58,8 @@ Com Docker, `bash testar.sh` roda estilo e testes em um contêiner descartável.
 próprias: `python cartao/gera.py`, `python cartao/confere.py`, `node cartao/confere_frases.mjs` e
 `node cartao/confere_config.mjs`.
 
+Para mudar algo, veja [Como contribuir](CONTRIBUTING.md). Falhas de segurança vão pelo [canal privado](SECURITY.md).
+
 ## Licença
 
 [MIT](LICENSE). O projeto é feito nas horas vagas e não tem garantia nem suporte. Não tem ligação com o Home Assistant, o

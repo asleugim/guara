@@ -1,0 +1,45 @@
+name: Algo não funciona
+description: Conte o que aconteceu com o Guará
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Tudo aqui é público. **Tire do texto e dos prints** a chave do serviço de IA, o código de pareamento, endereços, nomes de pessoas e o que mais for da sua casa.
+        Antes, veja [Problemas comuns](https://github.com/asleugim/guara/blob/main/docs/problemas.md). Falha de segurança tem [canal privado](https://github.com/asleugim/guara/security/advisories/new).
+  - type: textarea
+    id: relato
+    attributes:
+      label: O que aconteceu, e o que você esperava?
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Como repetir
+      placeholder: "1. Abro o card. 2. Peço para…"
+  - type: dropdown
+    id: parte
+    attributes:
+      label: Onde
+      options: [Conversa ou aparelhos, Card no painel, Tela da TV, Instalação, Não sei]
+    validations:
+      required: true
+  - type: input
+    id: versoes
+    attributes:
+      label: Versões do Guará e do Home Assistant
+      placeholder: Guará 1.0.0, Home Assistant 2026.12.3
+    validations:
+      required: true
+  - type: input
+    id: caixa
+    attributes:
+      label: TV box e sistema
+      placeholder: Caixa com RK3229, Armbian com Debian 13
+  - type: textarea
+    id: registro
+    attributes:
+      label: Mensagens de erro
+      description: Leia antes de colar e apague o que for pessoal.
+      render: text

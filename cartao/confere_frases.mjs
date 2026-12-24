@@ -2,10 +2,11 @@
 // A regra daqui olha os estados da casa por conta própria, sem usar fatos(): um erro lá não passa despercebido.
 import { FRASES, fatos, sugere, vale } from "./guara-card.js";
 const S = (state, attributes = {}) => ({ state, attributes }), um = (l) => l[Math.floor(Math.random() * l.length)];
-const tudo = ["aparelhos", "sistemas", "ambiente", "tempo", "musica", "pagina", "openbot", "memoria"], vistas = new Map(), erros = new Map(); let rodadas = 0, curtas = 0, venceram = 0;
+const tudo = ["guara", "aparelhos", "sistemas", "ambiente", "tempo", "musica", "pagina", "openbot", "memoria"], vistas = new Map(), erros = new Map(); let rodadas = 0, curtas = 0, venceram = 0;
 const erra = (m) => erros.set(m, (erros.get(m) ?? 0) + 1);
 const LUZES = { "light.a": ["Abajur", "sala"], "light.b": ["Lustre", "sala"], "light.c": ["Lâmpada Varanda", ""], "light.d": ["Luminária", "quarto"] };
 const TVS = { "media_player.tv": "TV Quarto", "media_player.tv2": "TV Cozinha" };
+const ARTIGO = { Abajur: "o", Lustre: "o", "Lâmpada Varanda": "a", Luminária: "a", "TV Quarto": "a", "TV Cozinha": "a" };
 const areas = { sala: { name: "Sala de estar" }, quarto: { name: "Quarto" }, varanda: { name: "Varanda" } };
 
 function casa(data, onde) {
@@ -22,9 +23,10 @@ const luzesDe = (h, x) => Object.entries(LUZES).filter(([, [n, a]]) => (n + " " 
 const acesa = (l) => l.some((s) => s.state === "on"), acha = (h, nome) => Object.values(h.states).find((s) => s.attributes.friendly_name === nome);
 function confere(t, h, data, onde, sabe) {
   const luzes = Object.keys(LUZES).map((e) => h.states[e]), on = luzes.filter((s) => s.state === "on"), tvs = Object.keys(TVS).map((e) => h.states[e]), som = h.states["media_player.sala"], hora = data.getHours(), mes = data.getMonth() + 1, dia = data.getDate(), semana = data.getDay(), chove = /rain|pour/.test(h.states["w.x"].state);
-  const todos = [...luzes, ...tvs].map((s) => s.attributes.friendly_name).filter((n) => t.includes(n)), alvo = todos.length ? acha(h, todos[0]) : null, lugar = ["sala", "varanda", "luminária"].find((x) => new RegExp(`\\b${x}\\b`, "i").test(t));
+  const todos = [...luzes, ...tvs].map((s) => s.attributes.friendly_name).filter((n) => t.toLowerCase().includes(n.toLowerCase())), alvo = todos.length ? acha(h, todos[0]) : null, lugar = ["sala", "varanda", "luminária"].find((x) => new RegExp(`\\b${x}\\b`, "i").test(t));
   const musica = /música|^Toque|^Troque|tocar/.test(t);
   if (/undefined|\{|\}/.test(t)) return false;
+  if (todos.some((n) => !new RegExp(`(^|\\s)[dn]?${ARTIGO[n]} ${n}`, "i").test(t)) || /\bde [ao]s? /.test(t)) return false;
   if (/uiv|praia|\bmar\b/i.test(t)) return false;
   if (/^(Apague|Desligue)|, (apague|desligue)/.test(t) && !(on.length || tvs.some((s) => s.state === "on") || som.state === "playing")) return false;
   if (/apague|desligue|diminua|deixe .* (em|no|com)|abaixe o volume/i.test(t) && alvo && !/^Ligue|: ligue/.test(t) && alvo.state !== "on") return false;
@@ -42,7 +44,7 @@ function confere(t, h, data, onde, sabe) {
   if (/verão/.test(t) && mes > 3 && mes < 12) return false; if (/cedo faz frio/.test(t) && (mes < 6 || mes > 8)) return false; if (/^Bom dia|^Acordei/.test(t) && !(hora >= 5 && hora < 9)) return false;
   if (/no sábado/.test(t) && semana !== 4 && semana !== 5) return false; if (/parque hoje|pôr do sol|^Vai chover hoje|guarda-chuva/.test(t) && chove) return false; if (/horas vai chover|\ba chuva (vai|para)\b|com (essa|a) chuva/.test(t) && !chove) return false;
   if (/aqui em casa\?$|^A casa está|aqui dentro|dentro ou/.test(t) && onde === "varanda") return false; if (/graus faz n[ao] /.test(t) && !t.toLowerCase().includes(areas[onde].name.toLowerCase())) return false;
-  if (!musica && /luz(es)?\b|\bTV\b/.test(t) && !/pôr/.test(t) && !sabe.includes("aparelhos")) return false; if (/disco/.test(t) && !sabe.includes("sistemas")) return false; if (musica && !/^Resuma/.test(t) && !sabe.includes("musica")) return false;
+  if (!musica && /luz(es)?\b|\bTV\b(?! box)/.test(t) && !/pôr/.test(t) && !sabe.includes("aparelhos")) return false; if (/disco/.test(t) && !sabe.includes("sistemas")) return false; if (musica && !/^Resuma/.test(t) && !sabe.includes("musica")) return false;
   return true;
 }
 for (let i = 0; i < 30000; i++) {
