@@ -5,6 +5,10 @@ e música que você liberar, faz tarefas com inteligência artificial e aparece 
 
 ![Tela inicial do Guará na TV: o lobo, a hora, o tempo e a situação da casa](docs/imagens/tela-inicio.png)
 
+No Home Assistant, ele aparece em um card, onde você conversa com ele (casa e dados de exemplo):
+
+![Card do Guará no painel do Home Assistant: o lobo, uma conversa sobre as luzes e as sugestões](docs/imagens/home-assistant.png)
+
 **In English:** Guará is a Portuguese-speaking home assistant agent. A cheap Armbian TV box runs the AI agent and draws a
 pixel-art maned wolf on the TV; a Home Assistant custom integration decides what it may see or control. It works with
 any OpenAI-compatible service that supports tool calling, including local ones. The interface and guides are in
