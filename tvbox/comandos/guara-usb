@@ -1,0 +1,19 @@
+#!/bin/bash
+# Monta e solta pendrives. Chamado pelo systemd quando um disco USB aparece ou some.
+set -euo pipefail
+nome=$2; [[ $nome =~ ^sd[a-z]+[0-9]*$ ]] || exit 1
+alvo=/media/usb-$nome
+if [ "$1" = solta ]; then umount -l "$alvo" 2>/dev/null || true; rmdir "$alvo" 2>/dev/null || true; exit 0; fi
+tipo=$(blkid -p -s TYPE -o value "/dev/$nome")
+seguro=nosuid,nodev,noexec,noatime; dono="uid=0,gid=guara-tela,fmask=0117,dmask=0007"
+case $tipo in
+  vfat) op="$dono,flush,utf8,shortname=mixed";;
+  exfat) op=$dono;;
+  ntfs) tipo=ntfs3; op=$dono;;
+  ext4) op=errors=remount-ro;;
+  *) echo "formato $tipo não suportado"; exit 0;;
+esac
+mkdir -p "$alvo"
+# Um disco retirado sem cuidado no Windows pode só aceitar leitura.
+mount -t "$tipo" -o "$seguro,$op" "/dev/$nome" "$alvo" || mount -t "$tipo" -o "ro,$seguro,$op" "/dev/$nome" "$alvo" || { rmdir "$alvo"; exit 1; }
+echo "$nome ($tipo) em $alvo"

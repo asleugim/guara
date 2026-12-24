@@ -1,0 +1,14 @@
+#!/bin/bash
+# Guarda a chave do serviço de IA. Ela não aparece na tela, em argumento de processo nem no histórico.
+set -euo pipefail
+[ "$(id -u)" = 0 ] || { echo "Rode com sudo."; exit 1; }
+printf "Cole a chave do serviço de IA e aperte Enter (nada aparece na tela): "
+IFS= read -rs chave; echo
+chave="${chave//[[:space:]]/}"
+[ "${#chave}" -ge 12 ] || { echo "Chave vazia ou curta demais. Nada foi salvo."; exit 1; }
+umask 077
+printf "%s" "$chave" > /etc/guara/chave.novo
+mv /etc/guara/chave.novo /etc/guara/chave
+unset chave
+echo "Chave guardada nesta caixa. Só o root consegue ler."
+if systemctl is-active -q guara-agente; then systemctl restart guara-agente guara-casa; echo "Guará reiniciado com a chave nova."; fi

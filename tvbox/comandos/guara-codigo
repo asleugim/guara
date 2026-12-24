@@ -1,0 +1,11 @@
+#!/usr/bin/python3 -I
+"""Mostra o código de pareamento no terminal, para quem está sem a TV por perto."""
+import json, os, sys
+if os.geteuid(): sys.exit("Rode com sudo.")
+try: d = json.load(open("/run/guara-casa/casa.json", encoding="utf-8"))
+except (OSError, ValueError): sys.exit("O serviço guara-casa ainda não respondeu. Veja: journalctl -u guara-casa")
+if d.get("codigo"): print("Código para digitar no Home Assistant:", d["codigo"])
+elif d.get("estado") == "conectado": print("O Guará já está conectado ao Home Assistant.")
+elif d.get("estado") == "pareado": print("Código aceito. Falta escolher os aparelhos no Home Assistant.")
+else: print("O Guará já foi pareado, mas está sem contato:", d.get("motivo") or "tentando de novo")
+if d.get("codigo") and d.get("motivo"): print("Situação:", d["motivo"])

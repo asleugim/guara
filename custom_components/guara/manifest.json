@@ -1,0 +1,16 @@
+{
+  "domain": "guara",
+  "name": "Guará",
+  "after_dependencies": ["logbook", "media_player", "notify", "recorder", "tts"],
+  "codeowners": ["@asleugim"],
+  "config_flow": true,
+  "dependencies": ["conversation", "http"],
+  "documentation": "https://github.com/asleugim/guara",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/asleugim/guara/issues",
+  "loggers": ["custom_components.guara"],
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "1.0.0"
+}

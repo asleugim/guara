@@ -1,0 +1,30 @@
+[Unit]
+Description=Guará, tela na TV
+After=guara-agente.service systemd-user-sessions.service
+Conflicts=getty@tty7.service
+[Service]
+User=guara-tela
+Group=guara-tela
+SupplementaryGroups=video tty guara
+EnvironmentFile=/etc/guara/guara.conf
+ExecStartPre=+/usr/bin/chvt 7
+ExecStart=/usr/bin/python3 -I -B /opt/guara/tela.py
+ExecStopPost=+/usr/bin/chvt 1
+StandardInput=tty
+StandardOutput=journal
+StandardError=journal
+TTYPath=/dev/tty7
+TTYReset=yes
+Restart=always
+RestartSec=5
+Nice=5
+MemoryMax=200M
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/guara/fila
+ProtectHome=yes
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX AF_INET
+IPAddressDeny=any
+[Install]
+WantedBy=multi-user.target

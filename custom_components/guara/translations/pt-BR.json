@@ -1,0 +1,201 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Parear o Guará",
+        "description": "Na TV do Guará, aperte a seta para a direita. Ela abre a página **Casa**, com o código. Digite o código aqui.",
+        "data": {
+          "codigo": "Código mostrado na TV"
+        },
+        "data_description": {
+          "codigo": "São 7 grupos de 4 caracteres. Letras minúsculas e espaços não atrapalham."
+        }
+      },
+      "aparelhos": {
+        "title": "Aparelhos liberados",
+        "description": "Escolha o que o Guará pode ver e acionar. A lista só oferece luzes, TVs, som e interruptores criados por você. O nome e a situação dos escolhidos são enviados ao serviço de IA durante as conversas.",
+        "data": {
+          "aparelhos": "Aparelhos",
+          "leituras": "Internet, rede, servidores e sensores da casa",
+          "caixa": "Caixa de som para voz e música",
+          "volume": "Volume da voz",
+          "cidade": "Cidade e estado",
+          "avisar": "Avisar no celular quando uma tarefa terminar",
+          "tv": "TV do modo cinema"
+        },
+        "data_description": {
+          "leituras": "Só leitura: o Guará conta como estão, sem poder mexer. O nome e o valor de cada item escolhido são enviados ao serviço de IA quando você pergunta.",
+          "caixa": "Com \"Responder em voz\" ligado, as respostas da conversa também são faladas nela; precisa de um serviço de fala no Home Assistant. Se ela for do Music Assistant e estiver entre os aparelhos liberados, o Guará também toca música nela.",
+          "volume": "Vale para caixas do Music Assistant, que voltam ao volume anterior depois da fala. As outras falam no volume em que estiverem.",
+          "cidade": "Para sugerir passeios, comida e cuidados que combinem com o lugar. Vai para o modelo de IA junto com a conversa. Deixe vazio para não informar.",
+          "avisar": "Deixe vazio para não avisar.",
+          "tv": "Enquanto ela reproduz algo, o Guará não fala avisos: os lembretes aparecem no sino e são falados quando ela para. Deixe vazio para não usar."
+        }
+      },
+      "reconfigure": {
+        "title": "Trocar o código",
+        "description": "Digite o código novo que aparece na página **Casa** da TV do Guará. Os aparelhos escolhidos continuam.",
+        "data": {
+          "codigo": "Código mostrado na TV"
+        }
+      }
+    },
+    "error": {
+      "codigo_invalido": "Este código não confere. Veja de novo na TV.",
+      "tv_nao_apareceu": "O Guará não apareceu em 45 segundos. Veja se a TV box está ligada e na rede de casa."
+    },
+    "abort": {
+      "already_configured": "O Guará já está pareado.",
+      "outra_tv": "Este código é de outra TV box.",
+      "reconfigure_successful": "Código trocado."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Aparelhos liberados",
+        "description": "Escolha o que o Guará pode ver e acionar. O nome e a situação dos escolhidos são enviados ao serviço de IA durante as conversas.",
+        "data": {
+          "aparelhos": "Aparelhos",
+          "leituras": "Internet, rede, servidores e sensores da casa",
+          "caixa": "Caixa de som para voz e música",
+          "volume": "Volume da voz",
+          "cidade": "Cidade e estado",
+          "avisar": "Avisar no celular quando uma tarefa terminar",
+          "tv": "TV do modo cinema"
+        },
+        "data_description": {
+          "leituras": "Só leitura: o Guará conta como estão, sem poder mexer. O nome e o valor de cada item escolhido são enviados ao serviço de IA quando você pergunta.",
+          "caixa": "Com \"Responder em voz\" ligado, as respostas da conversa também são faladas nela; precisa de um serviço de fala no Home Assistant. Se ela for do Music Assistant e estiver entre os aparelhos liberados, o Guará também toca música nela.",
+          "volume": "Vale para caixas do Music Assistant, que voltam ao volume anterior depois da fala. As outras falam no volume em que estiverem.",
+          "cidade": "Para sugerir passeios, comida e cuidados que combinem com o lugar. Vai para o modelo de IA junto com a conversa. Deixe vazio para não informar.",
+          "avisar": "Deixe vazio para não avisar.",
+          "tv": "Enquanto ela reproduz algo, o Guará não fala avisos: os lembretes aparecem no sino e são falados quando ela para. Deixe vazio para não usar."
+        }
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "cancelar": {
+        "name": "Cancelar tarefa"
+      },
+      "parar_openbot": {
+        "name": "Parar o OpenBot"
+      },
+      "mostrar": {
+        "name": "Mostrar na TV"
+      }
+    },
+    "event": {
+      "fim": {
+        "name": "Fim de tarefa",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "pronta": "Pronta",
+              "erro": "Não deu certo",
+              "cancelada": "Cancelada"
+            }
+          }
+        }
+      }
+    },
+    "notify": {
+      "aviso": {
+        "name": "Aviso na TV"
+      }
+    },
+    "select": {
+      "modelo": {
+        "name": "Modelo"
+      }
+    },
+    "sensor": {
+      "situacao": {
+        "name": "Situação",
+        "state": {
+          "aguardando": "Aguardando",
+          "sem_chave": "Falta a chave do modelo",
+          "sem_contato": "Sem contato",
+          "trabalhando": "Trabalhando"
+        }
+      },
+      "tarefa": {
+        "name": "Tarefa atual"
+      },
+      "temperatura": {
+        "name": "Temperatura"
+      },
+      "openbot": {
+        "name": "OpenBot",
+        "state": {
+          "livre": "Livre",
+          "trabalhando": "Trabalhando",
+          "esperando_voce": "Esperando você",
+          "pronta": "Pronta",
+          "erro": "Não deu certo",
+          "cancelada": "Cancelada"
+        }
+      }
+    },
+    "switch": {
+      "permitir": {
+        "name": "Permitir controle"
+      },
+      "tela": {
+        "name": "Tela"
+      },
+      "voz": {
+        "name": "Responder em voz"
+      },
+      "openbot": {
+        "name": "Usar o OpenBot"
+      },
+      "modos": {
+        "name": "Modos automáticos"
+      }
+    },
+    "todo": {
+      "memoria_preferencia": {
+        "name": "Memória: preferências"
+      },
+      "memoria_fato": {
+        "name": "Memória: fatos"
+      },
+      "memoria_rotina": {
+        "name": "Memória: rotinas"
+      },
+      "memoria_lembrete": {
+        "name": "Lembretes"
+      }
+    },
+    "binary_sensor": {
+      "problema": {
+        "name": "Problema"
+      }
+    }
+  },
+  "services": {
+    "enviar_tarefa": {
+      "name": "Enviar tarefa",
+      "description": "Manda uma tarefa para o Guará. Ela roda na TV box, sem acesso à casa.",
+      "fields": {
+        "texto": {
+          "name": "Tarefa",
+          "description": "O que o Guará deve fazer."
+        }
+      }
+    },
+    "responder_sugestao": {
+      "name": "Responder a uma sugestão",
+      "description": "Tira da lista uma sugestão de automação, aceita ou recusada.",
+      "fields": {
+        "chave": {
+          "name": "Sugestão",
+          "description": "O identificador que aparece na sugestão."
+        }
+      }
+    }
+  }
+}

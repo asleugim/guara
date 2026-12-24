@@ -1,0 +1,8 @@
+#!/bin/bash
+# Desfaz o pareamento com o Home Assistant e sorteia um código novo.
+set -e
+[ "$(id -u)" = 0 ] || { echo "Rode com sudo."; exit 1; }
+systemctl stop guara-casa
+rm -f /var/lib/guara-casa/segredo /var/lib/guara-casa/pareada
+systemctl start guara-casa
+sleep 3; guara-codigo

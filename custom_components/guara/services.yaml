@@ -1,0 +1,14 @@
+enviar_tarefa:
+  fields:
+    texto:
+      required: true
+      example: Crie uma página com a previsão do tempo da semana
+      selector:
+        text:
+          multiline: true
+responder_sugestao:
+  fields:
+    chave:
+      required: true
+      selector:
+        text:

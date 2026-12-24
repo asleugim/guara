@@ -1,0 +1,100 @@
+{
+  "entity": {
+    "button": {
+      "cancelar": {
+        "default": "mdi:cancel"
+      },
+      "parar_openbot": {
+        "default": "mdi:stop-circle-outline"
+      },
+      "mostrar": {
+        "default": "mdi:television-play"
+      }
+    },
+    "conversation": {
+      "conversa": {
+        "default": "mdi:paw"
+      }
+    },
+    "event": {
+      "fim": {
+        "default": "mdi:check-circle-outline"
+      }
+    },
+    "notify": {
+      "aviso": {
+        "default": "mdi:message-text-outline"
+      }
+    },
+    "select": {
+      "modelo": {
+        "default": "mdi:brain"
+      }
+    },
+    "sensor": {
+      "openbot": {
+        "default": "mdi:robot-outline"
+      },
+      "situacao": {
+        "default": "mdi:paw",
+        "state": {
+          "sem_contato": "mdi:paw-off"
+        }
+      },
+      "tarefa": {
+        "default": "mdi:clipboard-text-outline"
+      }
+    },
+    "switch": {
+      "permitir": {
+        "default": "mdi:shield-home",
+        "state": {
+          "off": "mdi:shield-off-outline"
+        }
+      },
+      "openbot": {
+        "default": "mdi:robot",
+        "state": {
+          "off": "mdi:robot-off-outline"
+        }
+      },
+      "tela": {
+        "default": "mdi:television",
+        "state": {
+          "off": "mdi:television-off"
+        }
+      },
+      "voz": {
+        "default": "mdi:volume-high",
+        "state": {
+          "off": "mdi:volume-off"
+        }
+      },
+      "modos": {
+        "default": "mdi:theme-light-dark"
+      }
+    },
+    "todo": {
+      "memoria_preferencia": {
+        "default": "mdi:heart-outline"
+      },
+      "memoria_fato": {
+        "default": "mdi:brain"
+      },
+      "memoria_rotina": {
+        "default": "mdi:playlist-check"
+      },
+      "memoria_lembrete": {
+        "default": "mdi:bell-outline"
+      }
+    }
+  },
+  "services": {
+    "enviar_tarefa": {
+      "service": "mdi:send"
+    },
+    "responder_sugestao": {
+      "service": "mdi:lightbulb-check-outline"
+    }
+  }
+}

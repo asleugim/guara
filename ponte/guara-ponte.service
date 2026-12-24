@@ -1,0 +1,14 @@
+[Unit]
+Description=Ponte entre o plugin Guara e o OpenBot
+StartLimitIntervalSec=0
+
+[Service]
+ExecStart=/usr/bin/python3 -I %h/guara-ponte/ponte.py
+Restart=always
+RestartSec=5
+MemoryMax=200M
+NoNewPrivileges=yes
+LimitCORE=0
+
+[Install]
+WantedBy=default.target

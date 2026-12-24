@@ -1,0 +1,9 @@
+[Unit]
+Description=Pendrive %i
+BindsTo=dev-%i.device
+After=dev-%i.device
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/guara-usb monta %i
+ExecStop=/usr/local/sbin/guara-usb solta %i

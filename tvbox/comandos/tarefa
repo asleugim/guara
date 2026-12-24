@@ -1,0 +1,25 @@
+#!/usr/bin/env python3
+"""tarefa "texto" envia; tarefa ver | lista | cancelar."""
+import json, os, sys, time
+from pathlib import Path
+BASE = Path("/var/lib/guara"); FILA = BASE / "fila"
+def historico():
+    try: return [json.loads(l) for l in (BASE / "historico.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+    except FileNotFoundError: return []
+a = sys.argv[1:]
+if not a: print('Uso:\n  tarefa "o que fazer"\n  tarefa ver        mostra a última resposta\n  tarefa lista      mostra as últimas tarefas\n  tarefa cancelar   para a tarefa atual'); sys.exit(1)
+try:
+    if a == ["ver"]:
+        h = historico()
+        if not h: sys.exit("Nenhuma tarefa ainda.")
+        print(h[-1]["texto"] + "\n\n" + h[-1]["resposta"] + f"\n\nArquivos: {BASE}/trabalhos/{h[-1]['id']}")
+    elif a == ["lista"]:
+        for t in historico()[-10:]: print(time.strftime("%d/%m %H:%M", time.localtime(t["h"])), t["fim"].ljust(9), f"{t['seg']}s".rjust(6), t["texto"][:70])
+    elif a == ["cancelar"]:
+        (FILA / "cancelar").touch(); print("Cancelamento pedido.")
+    else:
+        ident = time.strftime("%Y%m%d%H%M%S") + f"{time.time_ns() // 1_000_000 % 1000:03d}"
+        tmp = FILA / (ident + ".tmp")
+        tmp.write_text(json.dumps({"id": ident, "texto": " ".join(a)}, ensure_ascii=False), encoding="utf-8")
+        os.chmod(tmp, 0o660); os.replace(tmp, FILA / (ident + ".json")); print("Tarefa enviada. Acompanhe na TV.")
+except PermissionError: sys.exit("Sem permissão: use sudo ou entre no grupo guara.")

@@ -1,0 +1,34 @@
+[Unit]
+Description=Guará, agente de tarefas
+# Sem network-online: ele espera pelo cabo, e a partida só com Wi-Fi atrasaria dois minutos.
+After=network.target
+[Service]
+User=guara
+Group=guara
+UMask=0007
+EnvironmentFile=/etc/guara/guara.conf
+Environment=PYTHONDONTWRITEBYTECODE=1
+LoadCredential=chave:/etc/guara/chave
+ExecStart=/usr/bin/python3 -I -B /opt/guara/agente.py
+Restart=always
+RestartSec=5
+RuntimeDirectory=guara
+RuntimeDirectoryMode=0755
+MemoryMax=250M
+TasksMax=32
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/guara
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_UNIX
+RestrictNamespaces=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+SystemCallArchitectures=native
+[Install]
+WantedBy=multi-user.target

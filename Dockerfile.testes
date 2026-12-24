@@ -1,0 +1,13 @@
+# A versão do Home Assistant em que o Guará é testado. Ao trocar, confira também a do pacote de testes.
+ARG HA=homeassistant/home-assistant:2026.12.3
+FROM ${HA}
+RUN pip install --no-cache-dir --no-deps pytest-homeassistant-custom-component==0.13.375 \
+ && pip install --no-cache-dir pytest pytest-asyncio pytest-socket pytest-timeout pytest-xdist freezegun \
+    requests-mock respx syrupy pytest-freezer pytest-unordered pytest-aiohttp numpy sqlalchemy ruff
+# O Home Assistant troca o httpx por httpx2 e exige ser importado antes dos plugins do pytest.
+RUN echo 'import homeassistant' > "$(python -c 'import site; print(site.getsitepackages()[0])')/sitecustomize.py"
+# Na 2026.12 esta função interna mudou de arquivo, e o pacote de testes ainda é o da 2026.10.
+RUN sed -i '/^    _clear_logger_overwrites,$/d; s/^from homeassistant.config import IntegrationConfigInfo/from homeassistant.components.logger.helpers import _clear_logger_overwrites\n&/' \
+    "$(python -c 'import site; print(site.getsitepackages()[0])')/pytest_homeassistant_custom_component/common.py"
+WORKDIR /projeto
+ENTRYPOINT []

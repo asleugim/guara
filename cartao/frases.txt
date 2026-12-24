@@ -1,0 +1,465 @@
+# As sugestões do card. Cada bloco: [assunto; o que o Guará precisa saber fazer; momentos; peso].
+# Momentos separados por espaço valem juntos; a|b vale um dos dois; !a vale quando não é.
+# {luz}, {tv}, {problema} e outros viram nomes de verdade da casa; a frase só aparece se houver um nome que sirva.
+# on:sala, off:varanda: há luz acesa ou apagada com esse nome ou nesse cômodo.
+# Antes de incluir uma frase: ela faz sentido se já estiver feito? Vale para qualquer cidade? O Guará tem como saber?
+
+[luzes; aparelhos; ; 1]
+Quais luzes estão ligadas?
+O que está ligado em casa agora?
+Como estão as luzes da sala?
+Quais aparelhos você controla?
+
+[luzes; aparelhos; acesas; 1]
+Apague {luz}
+Deixe {luzforte} em 30%
+Diminua {luzforte} pela metade
+Deixe {luzfraca} em 100%
+
+[luzes; aparelhos; duasacesas; 1]
+Apague todas as luzes
+Qual luz está mais forte agora?
+Deixe só uma luz acesa
+
+[luzes; aparelhos; acesas dia sol|limpo; 2]
+Já está claro, apague {luz}
+Alguma luz ficou acesa sem precisar?
+
+[luzes; aparelhos; duasacesas on:luminária; 1]
+Deixe acesa só a luminária
+
+[luzes; aparelhos; !on:sala off:sala entardecer; 2]
+Está escurecendo, acenda a sala
+
+[luzes; aparelhos; !on:sala off:sala noite; 1]
+Acenda as luzes da sala em 40%
+Deixe a sala com luz de cinema
+Deixe a sala com luz baixa e quente
+
+[luzes; aparelhos; !on:varanda off:varanda entardecer|jantar; 1]
+Acenda a varanda
+
+[luzes; aparelhos; apagadas entardecer|jantar; 1]
+Acenda {apagada}
+
+[luzes; aparelhos; on:sala noite; 1]
+Deixe as luzes da sala mais quentes
+Pinte as luzes da sala de roxo
+
+[luzes; aparelhos; on:luminária noite; 1]
+Deixe a luminária laranja
+Deixe a luminária azul em 20%
+
+[luzes; aparelhos; acesas dormir; 3]
+Vou dormir, apague {luz}
+
+[luzes; aparelhos; duasacesas on:luminária dormir; 3]
+Apague tudo menos a luminária
+
+[luzes; aparelhos; on:varanda dormir|madrugada; 3]
+Apague a varanda, já é tarde
+
+[luzes; aparelhos; acesas madrugada; 3]
+Que luz ficou acesa?
+
+[luzes; aparelhos; dia util !on:luminária off:luminária; 1]
+Acenda a luminária para trabalhar
+
+[luzes; aparelhos; dia util on:luminária; 1]
+Deixe a luminária branca em 80%
+
+[tvs; aparelhos; tvligada; 1]
+Desligue {tv}
+Qual é o volume de {tvcomvolume}?
+Abaixe o volume de {tvalta}
+Deixe {tvalta} no mudo
+
+[tvs; aparelhos; tvligada dormir|madrugada; 3]
+Vou dormir, desligue {tv}
+Deixe {tvalta} com volume 10
+
+[tvs; aparelhos; tvligada acesas dormir; 3]
+Desligue {tv} e apague as luzes
+
+[tvs; aparelhos; tvdesligada jantar|noite !dormir; 1]
+Ligue {tvoff}
+
+[tvs; aparelhos; tvdesligada acesas noite !dormir; 1]
+Ligue {tvoff} e baixe as luzes
+
+[tvs; aparelhos; tvdesligada fds tarde|noite; 1]
+Dia de filme: ligue {tvoff}
+
+[rotina; aparelhos; acordar; 2]
+Bom dia! Como está a casa?
+
+[rotina; aparelhos; acordar !on:sala off:sala; 2]
+Acordei, acenda a sala em 30%
+
+[rotina; aparelhos; acordar algoligado; 2]
+O que está ligado desde ontem?
+
+[rotina; aparelhos; util manha algoligado; 1]
+Vou sair, desligue tudo
+Estou saindo, ficou algo ligado?
+
+[rotina; aparelhos; entardecer|jantar !on:sala off:sala; 1]
+Cheguei! Acenda a sala
+Vou receber visitas, acenda a sala
+
+[rotina; aparelhos; jantar on:sala; 1]
+Clima de jantar na sala, por favor
+
+[rotina; aparelhos; dormir algoligado; 3]
+Boa noite! Prepare a casa para dormir
+Desligue tudo, vou deitar
+O que ainda está ligado?
+
+[musica; musica; parado; 1]
+Toque uma música
+Toque minhas favoritas
+Toque o que ouvi por último
+Toque as músicas mais novas
+Toque um álbum qualquer
+Toque um artista de surpresa
+
+[musica; musica; parado manha; 2]
+Toque algo animado para acordar
+Toque algo alegre para arrumar a casa
+Toque os anos 2010
+
+[musica; musica; parado tarde; 1]
+Toque a playlist dos anos 80
+Toque clássicos do rock
+Toque os anos 2000
+
+[musica; musica; parado util manha|tarde; 1]
+Toque algo calmo para eu trabalhar
+Toque uma trilha instrumental
+
+[musica; musica; parado jantar; 2]
+Música para o jantar, por favor
+Toque um jazz baixinho
+Toque os anos 70
+
+[musica; musica; parado sexta entardecer|jantar; 3]
+É sexta! Toque algo dançante
+Toque música de festa
+Toque um pop para animar
+
+[musica; musica; parado fds !dormir !madrugada; 2]
+Toque música de estrada
+Toque rock dos anos 90
+
+[musica; musica; parado domingo manha; 2]
+Domingo calmo: toque clássicos antigos
+
+[musica; musica; parado dormir; 3]
+Toque algo relaxante para dormir
+Toque sons da natureza para eu relaxar
+
+[musica; musica; parado chuva; 3]
+Música para um dia de chuva
+Toque algo calmo, combina com chuva
+
+[musica; musica; parado sol calor verao; 2]
+Toque algo com cara de verão
+Toque um reggae, o calor pede
+
+[musica; musica; parado natal; 3]
+Toque músicas de Natal
+
+[musica; musica; parado viradaperto; 3]
+Toque música para a virada
+
+[musica; musica; tocando; 3]
+Próxima música
+Pause a música
+Volte para a música anterior
+Pare a música
+Troque por algo mais calmo
+Troque por algo mais animado
+
+[musica; musica; tocando somalto; 3]
+Abaixe a música para 20%
+
+[musica; musica; tocando sombaixo !dormir !madrugada; 3]
+Aumente um pouco a música
+
+[musica; musica; tocando somalto dormir|madrugada; 4]
+Baixe a música, está tarde
+
+[musica; musica aparelhos; tocando acesas dormir; 4]
+Pause a música e apague as luzes
+
+[musica; musica; pausado; 3]
+Continue a música
+Volte a tocar de onde parou
+
+[tempo; tempo; ; 1]
+Como está o tempo lá fora?
+Quantos graus faz lá fora agora?
+Como fica o tempo nos próximos dias?
+Qual vai ser o dia mais quente da semana?
+
+[tempo; tempo; manha !chuva; 2]
+Vai chover hoje?
+Preciso de guarda-chuva hoje?
+
+[tempo; tempo; manha; 2]
+Qual é a máxima de hoje?
+Que roupa combina com o tempo de hoje?
+A que horas vai esquentar mais?
+
+[tempo; tempo; tarde; 1]
+Vai esfriar à noite?
+
+[tempo; tempo; tarde !chuva; 1]
+Chove até o fim do dia?
+Dá para caminhar mais tarde?
+Dá para ver o pôr do sol hoje?
+
+[tempo; tempo; noite; 2]
+Como vai estar o tempo amanhã?
+Vai chover amanhã?
+
+[tempo; tempo; noite verao; 2]
+Vai fazer calor de madrugada?
+
+[tempo; tempo; noite inverno; 2]
+Amanhã cedo faz frio?
+
+[tempo; tempo; chuva; 4]
+Até que horas vai chover?
+A chuva vai ficar mais forte?
+Quanto deve chover hoje?
+Amanhã a chuva para?
+
+[tempo; tempo; raios; 5]
+A tempestade vai demorar?
+Vem mais raio por aí?
+
+[tempo; tempo; calor; 3]
+Quando esse calor vai passar?
+
+[tempo; tempo; calor !chuva; 3]
+Tem chuva para refrescar esta semana?
+
+[tempo; tempo; frio; 3]
+Até quando vai esse frio?
+Amanhã esquenta?
+
+[tempo; tempo; vento; 3]
+O vento vai aumentar?
+
+[tempo; tempo; seco; 3]
+Quando o ar vai ficar menos seco?
+
+[tempo; tempo; neblina; 3]
+A neblina vai abrir hoje?
+
+[tempo; tempo; quinta|sexta; 2]
+Como fica o tempo no fim de semana?
+Dá para passear no parque no sábado?
+
+[tempo; tempo; sabado manha|tarde !chuva; 2]
+Dá para passear no parque hoje?
+
+[tempo; tempo; natalperto; 3]
+Como vai estar o tempo no Natal?
+
+[tempo; tempo; viradaperto; 3]
+Chove na virada do ano?
+
+[casa; ambiente; ; 1]
+Quantos graus faz {onde} agora?
+Como está a umidade {onde}?
+
+[casa; ambiente tempo; ; 1]
+O termômetro {onde} bate com a previsão?
+
+[casa; ambiente; dentro; 1]
+Qual é a temperatura aqui em casa?
+A casa está confortável agora?
+
+[casa; ambiente tempo; dentro !chuva; 1]
+Está mais quente dentro ou lá fora?
+Vale abrir as janelas agora?
+
+[casa; ambiente; casaquente; 3]
+A casa está quente, o que eu faço?
+
+[casa; ambiente; casaseca; 3]
+O ar aqui dentro está seco demais?
+O que ajuda quando o ar está seco?
+
+[casa; ambiente; casaumida; 3]
+A umidade está alta, isso dá mofo?
+
+[casa; ambiente; dentro dormir; 2]
+A casa está boa para dormir?
+
+[internet; sistemas; ; 1]
+Como está a internet?
+Qual é a velocidade da internet?
+Como está o sinal da fibra?
+Quantos aparelhos estão na rede?
+O Wi-Fi está funcionando bem?
+Há quanto tempo o modem está ligado?
+O bloqueio de anúncios está ativo?
+
+[internet; sistemas; noite; 1]
+A internet aguenta um filme agora?
+
+[internet; sistemas; util manha; 1]
+A internet está boa para reunião?
+
+[internet; sistemas; chuva|raios; 3]
+A internet está firme com essa chuva?
+O sinal da fibra está bom com a chuva?
+
+[servidores; sistemas; ; 1]
+Como estão a internet e os servidores?
+Como estão os servidores?
+Tem algum serviço parado?
+Quanto espaço livre tem nos discos?
+Os discos estão saudáveis?
+Quanta memória o servidor está usando?
+Algum servidor está sobrecarregado?
+Qual servidor está mais quente?
+Quanto o servidor gasta de energia?
+Quantos contêineres estão rodando?
+
+[servidores; sistemas; manha; 1]
+Está tudo funcionando hoje cedo?
+Me dê um resumo dos servidores
+
+[servidores; sistemas; dormir; 1]
+Está tudo bem antes de eu dormir?
+
+[servidores; sistemas; calor|casaquente; 2]
+Os servidores estão esquentando muito?
+
+[servidores; sistemas; problema; 6]
+Como está {problema}?
+Tem mais algo fora do ar?
+
+[servidores; sistemas; discocheio; 4]
+Qual disco está quase cheio?
+Preciso liberar espaço em disco?
+
+[servidores; sistemas; cpuquente; 5]
+Que máquina está quente demais?
+
+[computador; sistemas; ; 1]
+Como está o meu computador?
+Quanto espaço livre tem no PC?
+A placa de vídeo está quente?
+
+[computador; sistemas; dormir; 2]
+O PC ficou ligado?
+
+[papo; ; ; 0]
+O que você sabe fazer?
+Conte uma curiosidade
+Conte uma piada curta
+Onde vivem os lobos-guará?
+O que o lobo-guará come?
+Como é o som do lobo-guará?
+O lobo-guará é mesmo um lobo?
+Em que lugares do Brasil há lobo-guará?
+Me ensine uma palavra nova
+Sugira um filme para hoje
+Me dê uma ideia de presente
+Me faça uma pergunta de conhecimentos gerais
+Conte algo sobre a minha cidade
+
+[papo; ; manha; 1]
+Sugira um café da manhã brasileiro
+Me dê uma frase para começar o dia
+
+[papo; ; almoco; 2]
+O que faço de almoço em 20 minutos?
+Sugira um almoço leve
+
+[papo; ; jantar; 2]
+Sugira um jantar simples
+O que combina com macarrão?
+
+[papo; ; dormir; 2]
+Me dê uma dica para dormir melhor
+Conte uma história curta para dormir
+
+[papo; ; luacheia noite; 4]
+Por que a lua cheia parece maior no horizonte?
+
+[papo; ; segunda manha; 2]
+Me anime para esta segunda
+
+[papo; ; sexta entardecer|jantar; 2]
+O que fazer na cidade nesta sexta?
+
+[papo; ; fds manha|tarde; 2]
+Sugira um passeio na minha cidade
+Sugira um bate e volta de um dia
+
+[papo; ; domingo manha|almoco; 2]
+Me dê uma receita especial para o domingo
+
+[papo; ; chuva dia; 2]
+O que fazer num dia de chuva?
+
+[papo; ; calor; 2]
+Sugira uma bebida gelada fácil
+
+[papo; ; natal; 3]
+Sugira uma sobremesa de Natal
+Escreva uma mensagem curta de Natal
+
+[papo; ; anonovo; 3]
+Escreva uma mensagem de Ano-Novo
+Me ajude com uma meta para o ano
+
+[papo; ; junho; 3]
+Sugira um prato de festa junina
+
+[pagina; pagina; manha; 1]
+Resuma as notícias de g1.globo.com
+Resuma as notícias de agenciabrasil.ebc.com.br
+
+[pagina; pagina; ; 0]
+Leia pt.wikipedia.org/wiki/Lobo-guará
+
+[openbot; openbot; openbotocupado; 3]
+Como está o pedido do OpenBot?
+O OpenBot já terminou?
+
+[openbot; openbot; openbotpronto; 1]
+Resuma o que o OpenBot respondeu
+
+[openbot; openbot; !openbotocupado; 0]
+O que posso pedir ao OpenBot?
+
+[memoria; memoria; ; 0]
+O que você lembra sobre mim?
+Quais rotinas eu te ensinei?
+Que lembretes estão marcados?
+
+[memoria; memoria; manha; 1]
+Que lembretes tenho para hoje?
+O que aconteceu em casa ontem?
+
+[memoria; memoria; noite; 1]
+Que lembretes tenho para amanhã?
+Resuma como foi o dia em casa
+
+[guara; guara; ; 1]
+Você está bem?
+Como está a TV box?
+
+[guara; guara aparelhos; ; 1]
+Que automações você sugere?
+Quais são os meus horários de sempre?
+
+[guara; guara aparelhos; !dormir !madrugada; 1]
+Mostre você na TV

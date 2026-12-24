@@ -1,0 +1,2 @@
+# Numa falha grave o núcleo para de vez, e com 0 ficaria parado até alguém tirar da tomada.
+kernel.panic = 10
