@@ -72,9 +72,9 @@ programa.
 ## Na TV box
 
 Três serviços, três usuários: `guara-agente` lê a internet e faz as tarefas, `guara-casa` fala com o Home Assistant e
-`guara-tela` desenha. O primeiro recusa, no próprio código, abrir páginas em endereços que não sejam públicos. O segundo
-é limitado pelo systemd: na rede da casa, só alcança os endereços que o instalador liberou, que são o Home Assistant, o
-serviço de IA, se for local, e o servidor de nomes. A chave de IA chega aos dois primeiros pelo
+`guara-tela` desenha. O primeiro recusa, no próprio código, abrir páginas em endereços que não sejam públicos. Os
+dois primeiros também são limitados pelo systemd: na rede da casa, só alcançam os endereços que o instalador liberou, que
+são o serviço de IA, se for local, e o servidor de nomes; o segundo alcança também o Home Assistant. A chave de IA chega aos dois primeiros pelo
 systemd, sem que o arquivo fique legível para eles.
 
 ## Limites conhecidos

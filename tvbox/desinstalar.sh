@@ -3,7 +3,7 @@
 set -euo pipefail
 [ "$(id -u)" = 0 ] || { echo "Rode com sudo."; exit 1; }
 systemctl disable -q --now guara-tela guara-casa guara-agente 2>/dev/null || true
-rm -rf /opt/guara /etc/guara /var/lib/guara-casa /run/guara-casa /etc/systemd/system/guara-casa.service.d
+rm -rf /opt/guara /etc/guara /var/lib/guara-casa /run/guara-casa /etc/systemd/system/guara-{casa,agente}.service.d
 rm -f /etc/systemd/system/guara-{agente,casa,tela}.service /etc/systemd/system/guara-usb@.service
 rm -f /etc/udev/rules.d/80-guara.rules /etc/tmpfiles.d/guara-casa.conf /etc/systemd/logind.conf.d/guara-energia.conf
 rm -f /usr/local/bin/tarefa /usr/local/sbin/{guara-chave,guara-codigo,casa-novo-codigo,guara-usb}

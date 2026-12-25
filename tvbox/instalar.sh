@@ -41,7 +41,8 @@ pergunta GUARA_CONTROLE "Mapa do controle remoto: xplus, ou Enter para o do pró
 GUARA_TV=${GUARA_TV-$(guardado GUARA_TV)}
 
 [[ $GUARA_HA == *:* ]] || GUARA_HA=$GUARA_HA:8123
-# Confere tudo antes de gravar; devolve os endereços da rede de casa que o serviço vai poder alcançar.
+# Confere tudo antes de gravar; devolve os endereços da casa que cada serviço vai poder alcançar: na
+# primeira linha os da ligação com o Home Assistant, na segunda os do agente.
 liberados=$(GUARA_URL=$GUARA_URL python3 -I -B - "$PWD" "$GUARA_HA" "$GUARA_URL" "$GUARA_MODELO" "$GUARA_RESERVA" "$GUARA_CONTROLE" "$GUARA_TV" <<'PY'
 import ipaddress, re, sys
 pasta, ha, url, modelo, reserva, controle, tv = sys.argv[1:]
@@ -59,8 +60,8 @@ if not agente.NOME_MODELO.fullmatch(modelo): sai("falta o nome do modelo de IA, 
 if reserva and not agente.NOME_MODELO.fullmatch(reserva): sai("o nome do modelo reserva tem um caractere que não serve.")
 if controle not in ("", "xplus"): sai("o mapa do controle só pode ser xplus ou vazio.")
 if not re.fullmatch(r"[\w .\-]{0,60}", tv): sai("GUARA_TV tem um caractere que não serve.")
-lista = [ip]
-try: lista.append(str(ipaddress.IPv4Address(host)))
+lista = []
+try: lista.append(str(ipaddress.IPv4Address("127.0.0.1" if host == "localhost" else host)))
 except ValueError: pass
 # Sem o systemd-resolved, os nomes são resolvidos direto no roteador, que também fica na rede bloqueada.
 try: linhas = open("/etc/resolv.conf").read().splitlines()
@@ -70,7 +71,9 @@ for l in linhas:
     if len(p) > 1 and p[0] == "nameserver":
         try: lista.append(str(ipaddress.IPv4Address(p[1])))
         except ValueError: pass
-print(" ".join(dict.fromkeys(i for i in lista if not i.startswith("127."))))
+print(" ".join(dict.fromkeys(i for i in [ip, *lista] if not i.startswith("127."))))
+# O agente lê páginas da internet, então não alcança o Home Assistant nem o próprio aparelho, fora o que está na lista.
+print(" ".join(dict.fromkeys(["127.0.0.53", *lista])))
 PY
 )
 
@@ -100,8 +103,10 @@ printf '%s\n' "# Respostas do instalador. Depois de mudar aqui, rode o instalado
 mv $conf.novo $conf
 [ -e /etc/guara/chave ] || install -m 600 /dev/null /etc/guara/chave
 umask 022
-install -d -m 755 /etc/systemd/system/guara-casa.service.d
-printf '[Service]\nIPAddressAllow=%s\n' "$liberados" > /etc/systemd/system/guara-casa.service.d/rede.conf
+{ read -r da_casa; read -r do_agente; } <<< "$liberados"
+install -d -m 755 /etc/systemd/system/guara-{casa,agente}.service.d
+printf '[Service]\nIPAddressAllow=%s\n' "$da_casa" > /etc/systemd/system/guara-casa.service.d/rede.conf
+printf '[Service]\nIPAddressAllow=%s\n' "$do_agente" > /etc/systemd/system/guara-agente.service.d/rede.conf
 
 systemctl daemon-reload
 systemctl reload systemd-logind 2>/dev/null || true

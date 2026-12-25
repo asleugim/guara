@@ -30,5 +30,9 @@ RestrictNamespaces=yes
 LockPersonality=yes
 CapabilityBoundingSet=
 SystemCallArchitectures=native
+# O agente lê páginas da internet: se uma delas o enganar, a rede da casa continua fora do alcance. O instalador libera
+# em guara-agente.service.d/rede.conf só o servidor de nomes e o serviço de IA, se ele for local.
+IPAddressAllow=127.0.0.53
+IPAddressDeny=127.0.0.0/8 10.0.0.0/8 100.64.0.0/10 169.254.0.0/16 172.16.0.0/12 192.168.0.0/16 224.0.0.0/3
 [Install]
 WantedBy=multi-user.target
