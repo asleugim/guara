@@ -10,7 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import agente, cec
 
-VERSAO = "1.0.0"
+VERSAO = "1.0.1"
 HA = os.environ.get("GUARA_HA") or "127.0.0.1:8123"
 CAMINHO = "/api/guara/ws"
 FILA, LISTA, EVENTOS = agente.FILA, agente.LISTA, agente.EVENTOS
