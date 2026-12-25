@@ -35,6 +35,7 @@ from .const import (
     CONF_MODOS,
     CONF_OPENBOT,
     CONF_PERMITIR,
+    CONF_SOM_DA_TV,
     CONF_TV,
     CONF_VOLUME,
     DOMAIN,
@@ -69,6 +70,10 @@ def _formulario(hass: HomeAssistant, atuais: dict[str, Any]) -> vol.Schema:
             ): NumberSelector(
                 NumberSelectorConfig(min=5, max=100, step=5, unit_of_measurement="%")
             ),
+            **um(
+                CONF_SOM_DA_TV,
+                EntitySelectorConfig(domain="media_player", integration="music_assistant"),
+            ),
             **um(CONF_TV, EntitySelectorConfig(domain="media_player", device_class="tv")),
             vol.Optional(
                 CONF_CIDADE, description={"suggested_value": atuais.get(CONF_CIDADE)}
@@ -87,6 +92,8 @@ def _escolha(hass: HomeAssistant, entrada: dict[str, Any]) -> dict[str, Any]:
         escolha[CONF_LEITURAS] = lidas
     if (caixa := entrada.get(CONF_CAIXA)) in voz.caixas(hass):
         escolha |= {CONF_CAIXA: caixa, CONF_VOLUME: int(entrada[CONF_VOLUME])}
+    if som := entrada.get(CONF_SOM_DA_TV):
+        escolha[CONF_SOM_DA_TV] = som
     if tv := entrada.get(CONF_TV):
         escolha[CONF_TV] = tv
     if cidade := texto(entrada.get(CONF_CIDADE), 60).strip():

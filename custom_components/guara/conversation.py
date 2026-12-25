@@ -181,11 +181,8 @@ class Assistente(EntidadeGuara, conversation.ConversationEntity):
             partes.append(_COM_SISTEMAS)
         if separacao.lado in (None, CASA) and tempo.fonte(self.hass):
             partes.append(_COM_TEMPO)
-        if separacao.lado in (None, CASA) and (caixa := self.guara.caixa_de_musica()):
-            partes.append(
-                f"Para tocar música, use tocar_musica: ela toca em {caixa.nome}. Para pausar, "
-                "continuar, trocar de faixa ou mudar o volume, use controlar_aparelho."
-            )
+        if separacao.lado in (None, CASA) and self.guara.caixas_de_musica():
+            partes.append(self._onde_toca())
         if separacao.lado in (None, CASA) and self.guara.memoria.pronta:
             partes.append(_COM_MEMORIA)
             if lembradas:
@@ -198,6 +195,28 @@ class Assistente(EntidadeGuara, conversation.ConversationEntity):
             partes.append(_COM_OPENBOT if livre else _SEM_OPENBOT)
         partes += [modos.DE_NOITE if self.guara.modos.noturno else "", extra or ""]
         return "\n".join(filter(None, partes))
+
+    def _onde_toca(self) -> str:
+        """Em que caixas a música pode tocar e qual vale quando a pessoa não diz."""
+        nomes = ", ".join(c.nome for c in self.guara.caixas_de_musica())
+        principal = self.guara.caixa_de_musica()
+        linhas = [
+            f"Para tocar música, use tocar_musica. Ela toca em: {nomes}.",
+            f"Se a pessoa não disser onde, é em {principal.nome}."
+            if principal
+            else "Se a pessoa não disser onde, pergunte.",
+        ]
+        if som := self.guara.som_da_tv():
+            linhas.append(
+                f"{som.nome} é o som da TV em que você aparece: para tocar nessa TV, use este nome "
+                "em onde. A TV liga e troca de entrada sozinha."
+            )
+        linhas.append(
+            "Se a pessoa corrigir o lugar, toque a mesma música no lugar certo e pause a caixa "
+            "anterior. Para pausar, continuar, trocar de faixa ou mudar o volume, use "
+            "controlar_aparelho."
+        )
+        return " ".join(linhas)
 
     async def _pensa(
         self, pedido: dict[str, Any]

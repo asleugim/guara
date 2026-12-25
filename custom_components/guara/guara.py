@@ -31,6 +31,7 @@ from .const import (
     CONF_LEITURAS,
     CONF_OPENBOT,
     CONF_PERMITIR,
+    CONF_SOM_DA_TV,
     CONF_VOLUME,
     DOMAIN,
     ESPERA_COMANDO,
@@ -282,7 +283,7 @@ class Guara:
             "sistemas": leituras,
             "ambiente": ambiente,
             "tempo": tempo.fonte(self.hass),
-            "musica": caixa,
+            "musica": self.caixas_de_musica(),
             "pagina": True,
             "openbot": self.usa_openbot,
             "memoria": self.memoria.pronta,
@@ -349,27 +350,61 @@ class Guara:
                 await self.hass.services.async_call("media_player", "media_stop", alvo, True)
 
     @callback
+    def caixas_de_musica(self) -> list[regras.Aparelho]:
+        """Os aparelhos liberados e com contato que tocam a biblioteca da casa."""
+        return [a for a in self.liberados() if a.acoes and musica.disponivel(self.hass, a.entidade)]
+
+    @callback
     def caixa_de_musica(self) -> regras.Aparelho | None:
-        """A caixa escolhida, se também estiver entre os aparelhos liberados e souber tocar."""
-        caixa = self.entry.options.get(CONF_CAIXA)
-        if not musica.disponivel(self.hass, caixa):
-            return None
-        return next((a for a in self.liberados() if a.entidade == caixa and a.acoes), None)
+        """Onde a música toca se a pessoa não disser: a caixa da voz ou, sem ela, a única que há."""
+        caixas = self.caixas_de_musica()
+        da_voz = self.entry.options.get(CONF_CAIXA)
+        return next(
+            (c for c in caixas if c.entidade == da_voz), caixas[0] if len(caixas) == 1 else None
+        )
+
+    @callback
+    def som_da_tv(self) -> regras.Aparelho | None:
+        """A caixa que sai na TV em que o Guará aparece, se puder tocar."""
+        som = self.entry.options.get(CONF_SOM_DA_TV)
+        return next((c for c in self.caixas_de_musica() if c.entidade == som), None)
+
+    def _onde_tocar(self, onde: str) -> regras.Aparelho:
+        caixas = self.caixas_de_musica()
+        if not caixas:
+            raise ErroGuara("Não há caixa de som liberada e com contato para tocar música.")
+        if onde:
+            caixa = next((c for c in caixas if c.nome.casefold() == onde.casefold()), None)
+        else:
+            caixa = self.caixa_de_musica()
+        if caixa is None:
+            raise ErroGuara(f"Diga onde tocar: {', '.join(c.nome for c in caixas)}.")
+        return caixa
 
     async def toca(
-        self, nome: str, artista: str, tipo: str, contexto: Context
-    ) -> tuple[musica.Achado | None, list[str]]:
-        """Toca o que foi pedido; sem achar, devolve os nomes das playlists."""
-        caixa = self.caixa_de_musica()
-        if caixa is None:
-            raise ErroGuara("Não há caixa de som liberada e com contato para tocar música.")
+        self, nome: str, artista: str, tipo: str, onde: str, contexto: Context
+    ) -> tuple[musica.Achado | None, list[str], dict[str, Any]]:
+        """Toca o que foi pedido e conta onde; sem achar, devolve os nomes das playlists."""
+        caixa = self._onde_tocar(onde)
         if not self._ritmo_ia.cabe():
             raise ErroGuara("Foram pedidos demais em um minuto. Espere um pouco.")
         try:
             async with asyncio.timeout(30):
                 achado = await musica.procura(self.hass, nome, artista, tipo, contexto)
                 if achado is None:
-                    return None, await musica.playlists(self.hass, contexto)
+                    return None, await musica.playlists(self.hass, contexto), {}
+        except (TimeoutError, HomeAssistantError, ValueError) as erro:
+            _LOGGER.warning("Procurar música falhou: %s", type(erro).__name__)
+            raise ErroGuara("A biblioteca de músicas não respondeu.") from erro
+        lugar: dict[str, Any] = {"onde": caixa.nome}
+        if caixa.entidade == self.entry.options.get(CONF_SOM_DA_TV):
+            # Com a TV desligada ou em outra entrada, a música tocaria sem ninguém ouvir.
+            try:
+                await self.mostra()
+            except ErroGuara as erro:
+                lugar["observacao"] = f"A TV pode estar desligada ou em outra entrada: {erro}"
+        try:
+            async with asyncio.timeout(30):
                 pedido = f"pediu na conversa: tocar {achado.nome}"
                 async_log_entry(self.hass, "Guará", pedido, DOMAIN, caixa.entidade, contexto)
                 self._proxima_fala = None
@@ -377,7 +412,7 @@ class Guara:
         except (TimeoutError, HomeAssistantError, ValueError) as erro:
             _LOGGER.warning("Tocar música falhou: %s", type(erro).__name__)
             raise ErroGuara(f"{caixa.nome} não conseguiu tocar.") from erro
-        return achado, []
+        return achado, [], lugar
 
     async def aciona(
         self, entidade: str, acao: str, valor: Any, contexto: Context, *, pela_ia: bool

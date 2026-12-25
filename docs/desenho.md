@@ -37,8 +37,8 @@ programa.
    mesmo se escolhidos. Ler não depende de "Permitir controle", e quem leu não abre páginas na mesma conversa.
 7. **Voz só de saída.** Com "Responder em voz" ligado, a resposta também toca na caixa escolhida. Antes, saem dela
    endereços e chamados como "ok Google", para que uma página lida não dê ordens a outro assistente da sala.
-8. **Música só da biblioteca da casa.** Toca apenas itens guardados no Music Assistant, na caixa escolhida, e só se ela
-   também estiver entre os aparelhos liberados. O modelo recebe o nome do que começou e, quando não acha, os nomes das
+8. **Música só da biblioteca da casa.** Toca apenas itens guardados no Music Assistant e só em caixas que estejam entre os
+   aparelhos liberados: a que a pessoa disser ou, sem isso, a escolhida para a voz. O modelo recebe o nome do que começou e, quando não acha, os nomes das
    playlists.
 9. **OpenBot em um terceiro lado.** Só existe com "Usar o OpenBot" ligado. O pedido leva apenas o que a pessoa disse:
    quem já usou a casa ou leu uma página não pede nada ao OpenBot naquela conversa, e quem falou com ele não vê a casa.

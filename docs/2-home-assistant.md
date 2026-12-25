@@ -59,7 +59,9 @@ Ao trocar o arquivo por uma versão nova, aumente o número depois de `?v=`, ou 
 
 - **Voz:** precisa de um serviço de fala no Home Assistant, da caixa de som escolhida nas opções e de **Responder em voz**
   ligado.
-- **Música:** precisa do Music Assistant com uma biblioteca, e a caixa também na lista de aparelhos liberados.
+- **Música:** precisa do Music Assistant com uma biblioteca, e a caixa também na lista de aparelhos liberados. Libere outras
+  caixas do Music Assistant para escolher onde tocar. Se uma delas sai na TV em que o Guará aparece, marque-a em **Som da
+  TV em que o Guará aparece**: ele liga a TV antes de tocar.
 
 ## OpenBot (opcional)
 

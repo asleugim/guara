@@ -21,15 +21,17 @@
           "volume": "Volume da voz",
           "cidade": "Cidade e estado",
           "avisar": "Avisar no celular quando uma tarefa terminar",
-          "tv": "TV do modo cinema"
+          "tv": "TV do modo cinema",
+          "som_da_tv": "Som da TV em que o Guará aparece"
         },
         "data_description": {
           "leituras": "Só leitura: o Guará conta como estão, sem poder mexer. O nome e o valor de cada item escolhido são enviados ao serviço de IA quando você pergunta.",
-          "caixa": "Com \"Responder em voz\" ligado, as respostas da conversa também são faladas nela; precisa de um serviço de fala no Home Assistant. Se ela for do Music Assistant e estiver entre os aparelhos liberados, o Guará também toca música nela.",
+          "caixa": "Com \"Responder em voz\" ligado, as respostas da conversa também são faladas nela; precisa de um serviço de fala no Home Assistant. Se ela for do Music Assistant e estiver entre os aparelhos liberados, é nela que a música toca quando você não diz onde. Para tocar em outras, libere-as também.",
           "volume": "Vale para caixas do Music Assistant, que voltam ao volume anterior depois da fala. As outras falam no volume em que estiverem.",
           "cidade": "Para sugerir passeios, comida e cuidados que combinem com o lugar. Vai para o modelo de IA junto com a conversa. Deixe vazio para não informar.",
           "avisar": "Deixe vazio para não avisar.",
-          "tv": "Enquanto ela reproduz algo, o Guará não fala avisos: os lembretes aparecem no sino e são falados quando ela para. Deixe vazio para não usar."
+          "tv": "Enquanto ela reproduz algo, o Guará não fala avisos: os lembretes aparecem no sino e são falados quando ela para. Deixe vazio para não usar.",
+          "som_da_tv": "A caixa do Music Assistant que sai nessa TV, se houver. Ao tocar música nela, o Guará liga a TV e troca para a entrada dele. Ela também precisa estar entre os aparelhos liberados."
         }
       },
       "reconfigure": {
@@ -62,15 +64,17 @@
           "volume": "Volume da voz",
           "cidade": "Cidade e estado",
           "avisar": "Avisar no celular quando uma tarefa terminar",
-          "tv": "TV do modo cinema"
+          "tv": "TV do modo cinema",
+          "som_da_tv": "Som da TV em que o Guará aparece"
         },
         "data_description": {
           "leituras": "Só leitura: o Guará conta como estão, sem poder mexer. O nome e o valor de cada item escolhido são enviados ao serviço de IA quando você pergunta.",
-          "caixa": "Com \"Responder em voz\" ligado, as respostas da conversa também são faladas nela; precisa de um serviço de fala no Home Assistant. Se ela for do Music Assistant e estiver entre os aparelhos liberados, o Guará também toca música nela.",
+          "caixa": "Com \"Responder em voz\" ligado, as respostas da conversa também são faladas nela; precisa de um serviço de fala no Home Assistant. Se ela for do Music Assistant e estiver entre os aparelhos liberados, é nela que a música toca quando você não diz onde. Para tocar em outras, libere-as também.",
           "volume": "Vale para caixas do Music Assistant, que voltam ao volume anterior depois da fala. As outras falam no volume em que estiverem.",
           "cidade": "Para sugerir passeios, comida e cuidados que combinem com o lugar. Vai para o modelo de IA junto com a conversa. Deixe vazio para não informar.",
           "avisar": "Deixe vazio para não avisar.",
-          "tv": "Enquanto ela reproduz algo, o Guará não fala avisos: os lembretes aparecem no sino e são falados quando ela para. Deixe vazio para não usar."
+          "tv": "Enquanto ela reproduz algo, o Guará não fala avisos: os lembretes aparecem no sino e são falados quando ela para. Deixe vazio para não usar.",
+          "som_da_tv": "A caixa do Music Assistant que sai nessa TV, se houver. Ao tocar música nela, o Guará liga a TV e troca para a entrada dele. Ela também precisa estar entre os aparelhos liberados."
         }
       }
     }

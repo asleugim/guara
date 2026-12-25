@@ -23,7 +23,7 @@ from pytest_homeassistant_custom_component.common import (
     async_mock_service,
 )
 
-from custom_components.guara import conexao, regras, sistemas, voz
+from custom_components.guara import conexao, musica, regras, sistemas, voz
 from custom_components.guara.const import (
     CONF_APARELHOS,
     CONF_AVISAR,
@@ -34,6 +34,7 @@ from custom_components.guara.const import (
     CONF_FALAR,
     CONF_LEITURAS,
     CONF_PERMITIR,
+    CONF_SOM_DA_TV,
     CONF_VOLUME,
     DOMAIN,
 )
@@ -757,6 +758,96 @@ async def test_musica_que_nao_existe_e_caixa_fora_do_alcance(
     await _fala(hass, "toque beltrano")
     assert "tocar_musica" not in roteiro.ferramentas(2)
     assert not tocou
+
+
+@pytest.fixture
+def quarto(hass, entrada, biblioteca):
+    """Mais uma caixa: a que sai na TV em que o Guará aparece."""
+    registro = er.async_get(hass)
+    registro.async_get_or_create(
+        "media_player", "music_assistant", "quarto", suggested_object_id="quarto"
+    )
+    dados = {"supported_features": 1 | 512, "friendly_name": "Guará na TV do quarto"}
+    hass.states.async_set("media_player.quarto", "idle", dados)
+    liberados = [*entrada.options[CONF_APARELHOS], "media_player.quarto"]
+    hass.config_entries.async_update_entry(
+        entrada,
+        options={
+            **entrada.options,
+            CONF_APARELHOS: liberados,
+            CONF_SOM_DA_TV: "media_player.quarto",
+        },
+    )
+    return "media_player.quarto"
+
+
+async def test_toca_onde_a_pessoa_disser(hass, tv, quarto, biblioteca, monkeypatch):
+    """Pedir outra caixa era recusado, porque só a escolhida para a voz tocava."""
+    ligou, tocou = [], biblioteca[2]
+    monkeypatch.setattr(caixa.cec, "mostra", lambda: ligou.append(len(tocou)))
+    na_tv = _toque("montanha", "musica", onde="guará na tv do quarto")
+    roteiro = Roteiro([_toque("montanha", "musica")], "Na Sala.", [na_tv], "Na TV.")
+    monkeypatch.setattr(caixa, "pensa", roteiro)
+    primeira = await _fala(hass, "toque montanha")
+    assert tocou[0].data["entity_id"] == "media_player.sala" and not ligou
+    await _fala(hass, "não, na TV do quarto", primeira["conversation_id"])
+    # A TV liga antes de a música começar.
+    assert tocou[1].data["entity_id"] == quarto and ligou == [1]
+    ficha = next(
+        f["function"]
+        for f in roteiro.pedidos[0]["ferramentas"]
+        if f["function"]["name"] == "tocar_musica"
+    )
+    assert ficha["parameters"]["properties"]["onde"]["enum"] == ["Sala", "Guará na TV do quarto"]
+    assert "onde" not in ficha["parameters"]["required"]
+    resposta = json.loads(roteiro.pedidos[3]["mensagens"][-1]["content"])
+    assert resposta["onde"] == "Guará na TV do quarto"
+
+
+async def test_tv_que_nao_liga_nao_impede_a_musica(hass, tv, quarto, biblioteca, monkeypatch):
+    def falha():
+        raise caixa.cec.SemTv("não há TV no cabo HDMI")
+
+    monkeypatch.setattr(caixa.cec, "mostra", falha)
+    na_tv = _toque("montanha", "musica", onde="Guará na TV do quarto")
+    roteiro = Roteiro([na_tv], "Tocando, mas confira a TV.")
+    monkeypatch.setattr(caixa, "pensa", roteiro)
+    await _fala(hass, "toque montanha na TV do quarto")
+    assert len(biblioteca[2]) == 1
+    assert "TV pode estar desligada" in roteiro.pedidos[1]["mensagens"][-1]["content"]
+
+
+async def test_liga_a_tv_mesmo_se_a_caixa_mudar_durante_a_busca(  # noqa: PLR0917
+    hass, tv, entrada, quarto, biblioteca, monkeypatch
+):
+    """A caixa muda de volume ou de situação a qualquer momento e continua sendo a mesma."""
+    ligou, procura = [], musica.procura
+
+    async def muda_e_procura(*pedido):
+        dados = {**hass.states.get(quarto).attributes, "volume_level": 0.7}
+        hass.states.async_set(quarto, "playing", dados)
+        return await procura(*pedido)
+
+    monkeypatch.setattr(musica, "procura", muda_e_procura)
+    monkeypatch.setattr(caixa.cec, "mostra", lambda: ligou.append(1))
+    contexto = Context()
+    await entrada.runtime_data.toca("montanha", "", "musica", "Guará na TV do quarto", contexto)
+    assert ligou == [1] and len(biblioteca[2]) == 1
+
+
+async def test_lugar_que_nao_existe_ou_sem_caixa_principal(  # noqa: PLR0917
+    hass, tv, entrada, quarto, biblioteca, monkeypatch
+):
+    roteiro = Roteiro([_toque("montanha", onde="Cozinha")], "Onde?", [_toque("montanha")], "Onde?")
+    monkeypatch.setattr(caixa, "pensa", roteiro)
+    await _fala(hass, "toque montanha na cozinha")
+    # Duas caixas liberadas e nenhuma escolhida para a voz: ele pergunta em vez de sortear.
+    opcoes = {c: v for c, v in entrada.options.items() if c != CONF_CAIXA}
+    hass.config_entries.async_update_entry(entrada, options=opcoes)
+    await _fala(hass, "toque montanha")
+    for pedido in (1, 3):
+        assert "Diga onde tocar: Sala" in roteiro.pedidos[pedido]["mensagens"][-1]["content"]
+    assert not biblioteca[2]
 
 
 # --- interruptor geral ---

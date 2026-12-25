@@ -311,15 +311,15 @@ class TocarMusica(_Ferramenta):
 
     name = "tocar_musica"
     description = (
-        "Procura na biblioteca de músicas da casa e toca na caixa de som. Use só quando a pessoa "
-        "pedir música. Se não achar, devolve as playlists que existem."
+        "Procura na biblioteca de músicas da casa e toca em uma caixa de som. Use só quando a "
+        "pessoa pedir música. Se não achar, devolve as playlists que existem."
     )
     lado = CASA
-    opcionais = ("artista",)
+    opcionais = ("artista", "onde")
     annotations = llm.ToolAnnotations(destructive=False, idempotent=True, open_world=False)
 
     def campos(self) -> dict[str, Any]:
-        """O nome pedido e o que ele é."""
+        """O nome pedido, o que ele é e onde tocar, em uma lista fechada."""
         return {
             "nome": {
                 "type": "string",
@@ -327,24 +327,30 @@ class TocarMusica(_Ferramenta):
             },
             "tipo": {"type": "string", "enum": [*musica.TIPOS, "qualquer"]},
             "artista": {"type": "string", "description": "Só se a pessoa disser de quem é"},
+            "onde": {
+                "type": "string",
+                "enum": [c.nome for c in self._guara.caixas_de_musica()],
+                "description": "Só se a pessoa disser onde quer ouvir",
+            },
         }
 
     async def async_call(
         self, hass: HomeAssistant, tool_input: llm.ToolInput, llm_context: llm.LLMContext
     ) -> llm.ToolResult:
-        """Procura, toca e conta o que começou."""
+        """Procura, toca e conta o que começou e onde."""
         self._separacao.entra(CASA)
-        nome, artista, tipo = (
-            texto(tool_input.tool_args.get(c), 120) for c in ("nome", "artista", "tipo")
+        nome, artista, tipo, onde = (
+            texto(tool_input.tool_args.get(c), 120).strip()
+            for c in ("nome", "artista", "tipo", "onde")
         )
         if not nome:
             raise ErroGuara("Diga o nome da música, do artista, do álbum ou da playlist.")
         contexto = llm_context.context or Context()
-        achado, playlists = await self._guara.toca(nome, artista, tipo, contexto)
+        achado, playlists, lugar = await self._guara.toca(nome, artista, tipo, onde, contexto)
         if achado is None:
             return llm.ToolResult({"erro": "não achei na biblioteca", "playlists": playlists})
         return llm.ToolResult(
-            {"tocando": achado.nome, "tipo": achado.tipo, "artista": achado.artista}
+            {"tocando": achado.nome, "tipo": achado.tipo, "artista": achado.artista, **lugar}
         )
 
 
@@ -650,7 +656,7 @@ class ApiGuara(llm.API):
             if self.separacao.lado in (None, f.lado)
             and (f.name != VerSistemas.name or self._guara.leituras())
             and (f.name != VerTempo.name or tempo.fonte(self._guara.hass))
-            and (f.name != TocarMusica.name or self._guara.caixa_de_musica())
+            and (f.name != TocarMusica.name or self._guara.caixas_de_musica())
             and (f.name not in _COM_PERMISSAO or self._guara.permitido)
             and (f.lado != OPENBOT or self._guara.usa_openbot)
             and (not isinstance(f, _DA_MEMORIA) or self._guara.memoria.pronta)

@@ -18,7 +18,8 @@ Fale com ele pelo card, pelo Assist ou por qualquer aparelho de voz do Home Assi
 ## Voz e música
 
 - Com **Responder em voz** ligado, as respostas também tocam na caixa escolhida.
-- "Toque tal música" procura na biblioteca do Music Assistant.
+- "Toque tal música" procura na biblioteca do Music Assistant. Dizendo onde ("na TV do quarto"), toca em outra caixa
+  liberada.
 - **Modos automáticos:** das 22h às 7h ele fala baixo, em uma frase, e deixa o fim das tarefas só nas notificações.
   Enquanto a TV escolhida reproduz algo, não fala avisos; os lembretes esperam ela parar por 2 minutos.
 
